@@ -1,0 +1,4 @@
+anthropic>=2.14
+edge-tts>=7.0
+pydantic>=2
+# 若要讀 PDF：pypdf
