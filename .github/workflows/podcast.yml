@@ -1,0 +1,53 @@
+name: 產生 Podcast
+
+# 把筆記（.md / .txt / .pdf）放進 inbox/ 資料夾並推送到 main，就會自動產生一集
+on:
+  push:
+    branches: [main]
+    paths: ["inbox/*.md", "inbox/*.txt", "inbox/*.pdf"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: podcast
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝套件
+        run: pip install -r podcast/requirements.txt pypdf
+
+      - name: 產生節目
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          shopt -s nullglob
+          mkdir -p docs/episodes inbox/done
+          for f in inbox/*.md inbox/*.txt inbox/*.pdf; do
+            name="$(basename "${f%.*}")"
+            echo "::group::$name"
+            python podcast/podcast.py "$f" -o "docs/episodes/$name.mp3"
+            python podcast/feed.py add "docs/episodes/$name.mp3" --title "$name"
+            git mv "$f" "inbox/done/"
+            mv "inbox/$name.script.json" "inbox/done/" 2>/dev/null || true
+            echo "::endgroup::"
+          done
+
+      - name: 推送結果
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A docs inbox
+          git diff --cached --quiet && exit 0
+          git commit -m "自動新增 Podcast 集數"
+          git push

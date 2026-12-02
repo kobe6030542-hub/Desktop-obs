@@ -67,3 +67,18 @@ python podcast.py --from-script 筆記.script.json # 改完稿後直接合成，
 之後每新增一集並推送，手機 App 就會自動出現新的一集。
 
 > ⚠️ 這個倉庫是**公開**的，放在 `docs/` 裡的音檔任何人都聽得到。內容如果是私人筆記，請先把倉庫改成私人；但免費帳號的私人倉庫不能使用 GitHub Pages，這時請改用方法一。
+
+## 只用手機製作（GitHub Actions 自動化）
+
+不用開電腦：把筆記上傳到 `inbox/` 資料夾，GitHub 會自動產生一集並更新訂閱。
+
+**一次性設定：** 到倉庫 Settings → Secrets and variables → Actions → New repository secret，
+Name 填 `ANTHROPIC_API_KEY`，Secret 填你的 Claude API 金鑰。
+
+**每次製作：**
+1. 用手機瀏覽器打開 GitHub 倉庫的 `inbox` 資料夾
+2. 點「Add file」→「Create new file」貼上文字（檔名例如 `第2集 Python 入門.md`），或選「Upload files」上傳 .md / .txt / .pdf
+3. 按「Commit changes」
+4. 約 3～5 分鐘後，Podcast App 就會出現新的一集（**檔名就是集數標題**）
+
+到倉庫的 Actions 分頁可以看執行進度；處理完的筆記會移到 `inbox/done/`。
