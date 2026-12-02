@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
+    <atom:link href="https://kobe6030542-hub.github.io/Desktop-obs/feed.xml" rel="self" type="application/rss+xml"/>
     <title>我的自動化 Podcast</title>
     <link>https://kobe6030542-hub.github.io/Desktop-obs</link>
     <description>用 AI 把筆記變成雙人對話節目。</description>
     <language>zh-tw</language>
     <itunes:author>我</itunes:author>
     <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://kobe6030542-hub.github.io/Desktop-obs/cover.jpg"/>
+    <image><url>https://kobe6030542-hub.github.io/Desktop-obs/cover.jpg</url><title>我的自動化 Podcast</title><link>https://kobe6030542-hub.github.io/Desktop-obs</link></image>
+    <itunes:category text="Education"/>
 
   </channel>
 </rss>

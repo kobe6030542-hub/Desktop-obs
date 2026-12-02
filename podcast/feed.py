@@ -74,14 +74,18 @@ def build_feed() -> Path:
     </item>""")
 
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
+    <atom:link href="{escape(base)}/feed.xml" rel="self" type="application/rss+xml"/>
     <title>{escape(cfg['title'])}</title>
     <link>{escape(base)}</link>
     <description>{escape(cfg['description'])}</description>
     <language>{escape(cfg['language'])}</language>
     <itunes:author>{escape(cfg['author'])}</itunes:author>
     <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="{escape(base)}/cover.jpg"/>
+    <image><url>{escape(base)}/cover.jpg</url><title>{escape(cfg['title'])}</title><link>{escape(base)}</link></image>
+    <itunes:category text="Education"/>
 {chr(10).join(items)}
   </channel>
 </rss>
