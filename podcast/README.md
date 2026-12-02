@@ -45,3 +45,25 @@ python podcast.py --from-script 筆記.script.json # 改完稿後直接合成，
 
 - edge-tts：免費（使用微軟 Edge 瀏覽器的線上朗讀服務，需要網路）
 - Claude：依字數計費，一篇幾千字的筆記通常只要幾塊台幣
+
+## 在手機上收聽
+
+### 方法一：直接傳到手機（最簡單）
+把 MP3 傳到 LINE Keep、Google 雲端硬碟、iCloud 雲端硬碟或 Telegram「儲存的訊息」，在手機上點開就能播放。
+
+### 方法二：做成可訂閱的 Podcast（推薦，有進度記憶、倍速、背景播放）
+1. 把做好的一集加入訂閱源：
+   ```bash
+   python podcast/feed.py add 筆記.mp3 --title "第 1 集：Python 自動化入門"
+   ```
+   第一次執行會建立 `docs/podcast.json`，可以在裡面修改節目名稱和簡介。
+2. 推送到 GitHub：`git add docs && git commit -m "新增一集" && git push`
+3. 開啟 GitHub Pages（只需要做一次）：到倉庫的 Settings → Pages，Source 選「Deploy from a branch」，Branch 選 `main`，資料夾選 `/docs`。
+4. 在手機上訂閱 `https://kobe6030542-hub.github.io/Desktop-obs/feed.xml`：
+   - **iPhone（Apple Podcasts）**：資料庫 → 右上角「⋯」→「透過 URL 追蹤節目」→ 貼上網址
+   - **iPhone / Android（Pocket Casts）**：搜尋欄直接貼上網址
+   - **Android（AntennaPod）**：新增 Podcast → 透過 RSS 網址新增
+
+之後每新增一集並推送，手機 App 就會自動出現新的一集。
+
+> ⚠️ 這個倉庫是**公開**的，放在 `docs/` 裡的音檔任何人都聽得到。內容如果是私人筆記，請先把倉庫改成私人；但免費帳號的私人倉庫不能使用 GitHub Pages，這時請改用方法一。
