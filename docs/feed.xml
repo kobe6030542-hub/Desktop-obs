@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>我的自動化 Podcast</title>
+    <link>https://kobe6030542-hub.github.io/Desktop-obs</link>
+    <description>用 AI 把筆記變成雙人對話節目。</description>
+    <language>zh-tw</language>
+    <itunes:author>我</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+
+  </channel>
+</rss>
