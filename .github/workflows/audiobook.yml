@@ -1,0 +1,36 @@
+name: 產生有聲書（私人 MP3）
+
+# 把稿子（.script.json）放進 audiobooks/ 並推送，就會合成 MP3。
+# 不會加入公開的 Podcast 訂閱；到這次執行的頁面下方「Artifacts」下載（保留 7 天）。
+on:
+  push:
+    paths: ["audiobooks/*.script.json"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝套件
+        run: pip install edge-tts pydantic
+
+      - name: 合成語音
+        run: |
+          shopt -s nullglob
+          mkdir -p out
+          for s in audiobooks/*.script.json; do
+            python podcast/podcast.py --from-script "$s" -o "out/$(basename "$s" .script.json).mp3"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 有聲書
+          path: out/*.mp3
+          retention-days: 7
+          compression-level: 0
