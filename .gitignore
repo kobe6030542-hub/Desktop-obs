@@ -2,3 +2,4 @@ __pycache__/
 venv/
 *.mp3
 !docs/episodes/*.mp3
+!audiobooks/*.mp3
